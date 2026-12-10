@@ -390,54 +390,101 @@ body {
   }
 }
 
-@media (max-width: 360px) {
-  .sensor-grid {
-    grid-template-columns: 1fr;
+
+/* CASNOVA MOBILE LAYOUT FIX */
+
+@media screen and (max-width: 600px) {
+  .dashboard {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
   }
-}
-@media (max-width: 600px) {
+
   .sidebar {
-    width: 75px;
-    padding: 20px 8px;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 16px !important;
+    border-right: none !important;
+    border-bottom: 1px solid #26364e !important;
   }
 
   .brand {
-    padding: 0 5px 35px;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 0 5px 18px !important;
   }
 
   .brand h2,
-  .brand p,
-  .nav-label,
-  .sidebar-footer {
-    display: none;
+  .brand p {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .nav-label {
+    display: block !important;
+    font-size: 10px !important;
+    padding: 0 5px 10px !important;
+  }
+
+  .navigation {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    padding-bottom: 8px !important;
   }
 
   .nav-link {
-    font-size: 0;
-    text-align: center;
+    display: block !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    text-align: center !important;
+    padding: 10px 12px !important;
+  }
+
+  .sidebar-footer {
+    display: none !important;
   }
 
   .main-content {
-    padding: 20px 12px;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 20px 15px !important;
   }
 
-  .sensor-grid,
+  .sensor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
   .summary-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
 
-  .welcome {
-    padding: 22px;
+  .topbar {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
   }
 
-  .welcome h2 {
-    font-size: 20px;
+  .topbar-actions {
+    width: 100% !important;
+    justify-content: space-between !important;
   }
 
   .welcome-icon {
-    display: none;
+    display: none !important;
   }
 }
+
+@media screen and (max-width: 360px) {
+  .sensor-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 
 
 /* THEME SWITCHER */
