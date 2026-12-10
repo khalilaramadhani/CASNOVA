@@ -285,6 +285,116 @@ body {
   }
 }
 
+
+@media (max-width: 600px) {
+  .dashboard {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid #26364e;
+  }
+
+  .brand {
+    padding: 0 5px 16px;
+  }
+
+  .brand h2,
+  .brand p {
+    display: block;
+  }
+
+  .nav-label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .navigation {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+
+  .nav-link {
+    display: block;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 11px;
+    text-align: center;
+    padding: 10px 12px;
+  }
+
+  /* Main content */
+  .main-content {
+    width: 100%;
+    padding: 20px 15px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Welcome banner */
+  .welcome {
+    padding: 22px 18px;
+  }
+
+  .welcome h2 {
+    font-size: 21px;
+  }
+
+  .welcome-icon {
+    display: none;
+  }
+
+  /* Sensor cards */
+  .sensor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sensor-card {
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .sensor-name {
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+
+  .sensor-value {
+    font-size: 23px;
+  }
+
+  .sensor-note {
+    font-size: 9px;
+  }
+
+  /* Summary cards */
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .sensor-grid {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 600px) {
   .sidebar {
     width: 75px;
