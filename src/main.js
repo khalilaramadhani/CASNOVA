@@ -1,5 +1,5 @@
-
 import './style.css'
+import { connectMQTT } from './mqtt.js'
 
 const pages = {
   overview: {
@@ -124,10 +124,21 @@ const pages = {
 }
 
 function sensorCard(name, value, unit) {
+  const sensorKeys = {
+    'Temperature': 'temperature',
+    'Flow Rate': 'flow_rate',
+    'Pump Speed': 'pump_speed',
+    'Thermal Resistance': 'thermal_resistance'
+  }
+
+  const key = sensorKeys[name]
+
   return `
     <article class="sensor-card">
       <p class="sensor-name">${name}</p>
-      <div class="sensor-value">${value} <span>${unit}</span></div>
+      <div class="sensor-value" data-sensor-value="${key}">
+        ${value} <span>${unit}</span>
+      </div>
       <p class="sensor-note">Waiting for sensor data</p>
     </article>
   `
@@ -195,6 +206,47 @@ document.querySelector('#app').innerHTML = `
   </div>
 `
 
+
+let latestSensorData = {}
+
+function updateSensorCards(data) {
+  latestSensorData = {
+    ...latestSensorData,
+    ...data
+  }
+
+  Object.entries(latestSensorData).forEach(([key, value]) => {
+    const element = document.querySelector(
+      `[data-sensor-value="${key}"]`
+    )
+
+    if (element && Number.isFinite(Number(value))) {
+      element.innerHTML =
+        `${Number(value).toFixed(2)} <span>${getUnit(key)}</span>`
+
+      const note = element
+        .closest('.sensor-card')
+        ?.querySelector('.sensor-note')
+
+      if (note) {
+        note.textContent = 'Live MQTT data'
+      }
+    }
+  })
+}
+
+function getUnit(key) {
+  const units = {
+    temperature: '°C',
+    flow_rate: 'L/min',
+    pump_speed: 'RPM',
+    thermal_resistance: '°C/W'
+  }
+
+  return units[key] || ''
+}
+
+
 function showPage(pageName) {
   const page = pages[pageName]
   if (!page) return
@@ -202,6 +254,7 @@ function showPage(pageName) {
   document.querySelector('#page-title').textContent = page.title
   document.querySelector('#breadcrumb-title').textContent = page.title
   document.querySelector('#page-content').innerHTML = page.content
+  updateSensorCards({})
 
   document.querySelectorAll('.nav-link').forEach(link => {
     link.classList.toggle('active', link.dataset.page === pageName)
@@ -239,4 +292,10 @@ themeToggle.addEventListener('click', () => {
   const newTheme = currentTheme === 'dark' ? 'light' : 'dark'
 
   setTheme(newTheme)
+})
+
+// MQTT CONNECTION
+connectMQTT((data) => {
+  console.log('Sensor data received:', data)
+  updateSensorCards(data)
 })
